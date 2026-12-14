@@ -1,0 +1,31 @@
+<div class="text-center">
+    <b>1. Interpolation</b>
+    <p>{{ name }}</p>   
+    <!-- 
+        Here we just call this interpolation data binding into this line. You can see here angular is not 
+        refreshing the entire page. It automatically recognizes and and refresh the particular component only.
+        If i type {{names}} instead of {{names}} immediately angular will throw error in frontend. 
+    -->
+
+    <!-- <p>{{ names }}</p>   
+     
+        And interpolation can only access properties or methods only inside the Component class and if the property
+        does not exist,  Angular cannot display it.Interpolation is a one-way binding and is used to display the 
+        text, numbers, variable values, etc....
+    -->
+
+
+    <!-- 2. Property Binding -->
+     <b> 2. Property Binding</b> <br>
+     <input type="text" [value] = "topic">
+
+    <div class="h-10 w-1 border border-black p-2 mx-auto">
+        <img [src]="image" alt="House" class = "w-full h-full object-cover">
+    </div>
+    
+
+    <!-- 3. Event Binding -->
+     <button class="text-white text-sm bg-blue-500 rounded px-2 cursor-pointer" (click) = "onSubmitClick()">
+        Submit
+     </button>
+</div>
