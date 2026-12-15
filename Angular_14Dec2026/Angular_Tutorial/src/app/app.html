@@ -1,3 +1,63 @@
 <!-- <app-ch1-user></app-ch1-user> -->
 
-<app-ch2-data-binding></app-ch2-data-binding>
+
+
+
+
+<!-- <router-outlet></router-outlet>      -->
+<!-- Ch3_Routing have to this directive in this file
+    Router Outlet as a placeholder or an empty container where angular displays the routed component. 
+    Routed Component means home, About, Products, Contact. 
+
+    Whenever the URL changes Angular looks at the configured routes, finds the matching component and loads the 
+    component inside this router outlet.
+
+    For example,
+        IF the path : pages/about Angular displays the about component inside this router outlet. 
+        If the URL changes to path : page/Contact Angular replaces the about component with the Contact Component.
+
+        or you can Router Outlet is the place where Angular renders the current page. Without the ROuter Outlet,
+        Angular does not know where to display the routed component.
+-->
+
+
+<!-- 
+
+    In real world application the user cant able to type the URL router-outlet manually. For this only ANgular
+    provides the directive called <ROUTER-LINK> 
+    Before that we should import the Router-link in the app.ts file component.
+        
+    Now we can use the router link directive in our html templacte to navigate between the pages.
+
+-->
+
+<div class="border-b-2 border-gray-500 py-4 text-center">
+    <h1 class="text-3xl text-blue-700 dont-mono">My Angular 22</h1>
+</div>
+
+<nav class="border-b-2 border-gray-500 px-6 py-4">
+    <ul class="flex gap-10 font-mono testxl">
+      <!--  <li><a href=""></a></li>  -->  <!-- Insted of href we are going to use routerlink -->
+
+      <!-- Angular provide 4 different ways to use the routerlinks. Although all of them are used for navigation, they serve slightly 
+           different purposes.
+      -->
+        <li><a routerLink="/">🏠 Home</a></li>
+        <li><a routerLink="ch3_Routing/pages/about">ℹ️ About</a></li>
+
+        <!-- This is the first part. It uses the relative path. Angular navigates relative to the currnt URL-->
+        <li><a routerLink="ch3_Routing/pages/contact">📞 Contact</a></li>
+        
+        <!-- This the 2nd way. This represents the absolute path.Angular start navigation from the root of the application= -->
+        <li><a routerLink="/ch3_Routing/pages/products">📦 Products</a></li>   
+        
+        <!-- 3rd way : This allows the route come from a type script vraiable or expression -->
+        <!-- <li><a [routerLink] = "'/Ch3_Routing/pages/products'">📦 Products</a></li>     -->
+        
+        <!-- 4th way : Array of route segments : If we have id or parameter this routerlink is suitable for us to do -->
+        <!-- <li><a [routerLink] = "['/Ch3_Routing/pages/products']">📦 Products</a></li>     -->
+         
+    </ul>
+</nav>
+
+<router-outlet></router-outlet> 
