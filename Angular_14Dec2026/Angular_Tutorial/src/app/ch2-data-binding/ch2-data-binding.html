@@ -19,13 +19,44 @@
      <b> 2. Property Binding</b> <br>
      <input type="text" [value] = "topic">
 
-    <div class="h-10 w-1 border border-black p-2 mx-auto">
+    <div class="h-50 w-50 border border-black p-2 mx-auto">
         <img [src]="image" alt="House" class = "w-full h-full object-cover">
     </div>
     
 
     <!-- 3. Event Binding -->
+     <b> 3. Event Binding</b> <br>
      <button class="text-white text-sm bg-blue-500 rounded px-2 cursor-pointer" (click) = "onSubmitClick()">
         Submit
      </button>
+
+    <!-- Event Binding another example -->
+     <div class="p-2">
+        <select name="" id="" class="w-50 bg-gray-400 text-white text-sm cursor-pointer"
+            (change) = "onCountryChange()">
+                <option value="">Select Country</option>
+                <option value="">India</option>
+                <option value="">Germany</option>
+                <option value="">France</option>
+                <option value="">Spain</option>
+        </select>
+     </div>
+
+     <b>4. Two Way Binding (ngModel)</b>
+     <div class="p-2">
+        <!-- This is not the correct way to do the two-way Binding
+            Every time writing the property binding and event binding is very hard to write everytime 
+            and looks the code bigger. For this only angular provides and makes this simple by using the ngModel
+        -->
+        <!-- <input type="text" class = "border border-black" [value] = "name" (input) = "name=$event.target.value"> -->
+        <!-- <p>{{name}}</p> -->
+
+        <!-- Insted of the this above input tag use below this  -->
+         <input type="text" class = "border border-black" [(ngModel)] = "name">
+         <p>{{name}}</p>
+
+        
+     </div>
+
+
 </div>
