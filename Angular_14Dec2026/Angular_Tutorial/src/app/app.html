@@ -2,7 +2,7 @@
 
 
 
-
+<!-- <app-ch2-data-binding></app-ch2-data-binding> -->
 
 <!-- <router-outlet></router-outlet>      -->
 <!-- Ch3_Routing have to this directive in this file
@@ -42,14 +42,14 @@
       <!-- Angular provide 4 different ways to use the routerlinks. Although all of them are used for navigation, they serve slightly 
            different purposes.
       -->
-        <li><a routerLink="/">🏠 Home</a></li>
-        <li><a routerLink="ch3_Routing/pages/about">ℹ️ About</a></li>
+        <li><a routerLink="ch3_Routing/pages/home" routerLinkActive = "text-green-700 bg-yellow-600 font-bold" [routerLinkActiveOptions] = "{exact : true}">🏠 Home</a></li>
+        <li><a routerLink="ch3_Routing/pages/about" routerLinkActive = "text-red-700 bg-yellow-600 font-bold" [routerLinkActiveOptions] = "{exact : true}">ℹ️ About</a></li>
 
         <!-- This is the first part. It uses the relative path. Angular navigates relative to the currnt URL-->
-        <li><a routerLink="ch3_Routing/pages/contact">📞 Contact</a></li>
+        <li><a routerLink="ch3_Routing/pages/contact" routerLinkActive = "text-blue-700 bg-yellow-600 font-bold" [routerLinkActiveOptions] = "{exact : true}">📞 Contact</a></li>
         
         <!-- This the 2nd way. This represents the absolute path.Angular start navigation from the root of the application= -->
-        <li><a routerLink="/ch3_Routing/pages/products">📦 Products</a></li>   
+        <li><a routerLink="/ch3_Routing/pages/products" routerLinkActive = "text-orange-700 bg-yellow-600 font-bold" [routerLinkActiveOptions] = "{exact : true}">📦 Products</a></li>   
         
         <!-- 3rd way : This allows the route come from a type script vraiable or expression -->
         <!-- <li><a [routerLink] = "'/Ch3_Routing/pages/products'">📦 Products</a></li>     -->
