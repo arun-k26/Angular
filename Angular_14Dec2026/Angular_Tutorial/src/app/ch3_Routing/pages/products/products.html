@@ -3,10 +3,33 @@
         <h2 class="text-3xl text-orange-500 mb-10">📦 Products Component</h2>
         <!-- <p class="text-2xl mb-10">Welcome to the Products page!</p> -->   <!-- Before Route Parmeter Used this line--> 
 
-        <nav class="flex gap-2">
+        <!-- Route Parameter with routerlink -->
+        <!-- <nav class="flex gap-2">
             <a [routerLink] = "['/ch3_Routing/pages/product-details', 101]">Laptop</a>
             <a [routerLink] = "['/ch3_Routing/pages/product-details', 102]">Mobile</a>
             <a [routerLink] = "['/ch3_Routing/pages/product-details', 103]">Tablet</a>
-        </nav>
+        </nav> -->
+
+        <!-- Route Parameter with navigation() as programmatic navigation -->
+        <!-- <nav class="flex gap-2">
+            <button class="bg-blue-500 text-white rounded px-3 py-1" (click) = "viewDetails(101)">Laptop</button>
+            <button class="bg-blue-500 text-white rounded px-3 py-1" (click) = "viewDetails(102)">Mobile</button>
+            <button class="bg-blue-500 text-white rounded px-3 py-1" (click) = "viewDetails(103)">Tablet</button>
+        </nav>     -->
+
+
+        <!-- Query Parameter with routerlink -->
+        <!-- <nav class="flex gap-2">
+            <a routerLink="/ch3_Routing/pages/products" [queryParams]="{category: 'laptop', sort : 'price'}">Laptop</a>
+            <a routerLink="/ch3_Routing/pages/products" [queryParams]="{category: 'mobile', sort : 'price'}">Mobile</a>
+            <a routerLink="/ch3_Routing/pages/products" [queryParams]="{category: 'tablet', sort : 'price'}">Tablet</a>
+        </nav> -->
+        
+        <!-- Query Parameter with navigate() -->
+        <nav class="flex gap-2">
+            <button class="bg-blue-500 text-white rounded px-3 py-1" (click) = "viewDetails('laptop')">Laptop</button>
+            <button class="bg-blue-500 text-white rounded px-3 py-1" (click) = "viewDetails('mobile')">Mobile</button>
+            <button class="bg-blue-500 text-white rounded px-3 py-1" (click) = "viewDetails('tablet')">Tablet</button>
+        </nav>    
     </div>
 </div>

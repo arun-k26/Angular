@@ -39,7 +39,7 @@ export const routes: Routes = [
         component : Products
     },
     {
-        path : 'ch3_Routing/pages/product-details/:id',
+        path : 'ch3_Routing/pages/product-details/:id',        // we can give anything like :id, :pr_id, :prod_id
         component : ProductDetails
     },    
     {
