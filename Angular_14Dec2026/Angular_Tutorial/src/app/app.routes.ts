@@ -7,6 +7,11 @@ import { Login } from './ch3_Routing/pages/login/login';
 import { Register } from './ch3_Routing/pages/register/register';
 import { PageNotFound } from './ch3_Routing/pages/page-not-found/page-not-found';
 import { ProductDetails } from './ch3_Routing/pages/product-details/product-details';
+import { Dashboard } from './ch3_Routing/pages/dashboard/dashboard';
+import { DashboardHome } from './ch3_Routing/pages/dashboard/dashboard-home/dashboard-home';
+import { Settings } from './ch3_Routing/pages/dashboard/settings/settings';
+import { Profile } from './ch3_Routing/pages/dashboard/profile/profile';
+import { Orders } from './ch3_Routing/pages/dashboard/orders/orders';
 
 export const routes: Routes = [
     {
@@ -42,6 +47,33 @@ export const routes: Routes = [
         path : 'ch3_Routing/pages/product-details/:id',        // we can give anything like :id, :pr_id, :prod_id
         component : ProductDetails
     },    
+    {
+        path : 'ch3_Routing/pages/dashboard',
+        component : Dashboard,
+        children : [
+            {
+                path : '',
+                redirectTo : 'dashboard-home',
+                pathMatch : 'full'
+            },
+            {
+                path : 'dashboard-home',
+                component : DashboardHome
+            },
+            {
+                path : 'settings',
+                component : Settings
+            },
+            {
+                path : 'profile',
+                component : Profile
+            },
+            {
+                path : 'orders',
+                component : Orders
+            }
+        ]
+    },
     {
         path : '**',
         component : PageNotFound
