@@ -13,6 +13,8 @@ import { Settings } from './ch3_Routing/pages/dashboard/settings/settings';
 import { Profile } from './ch3_Routing/pages/dashboard/profile/profile';
 import { Orders } from './ch3_Routing/pages/dashboard/orders/orders';
 
+/* In this file without mentioning routes all are eager loading only. which means each component loads when the 
+application starts. */
 export const routes: Routes = [
     {
         path : '',
@@ -29,19 +31,30 @@ export const routes: Routes = [
     },
     {
         path : 'ch3_Routing/pages/home',
-        component: Home
+        // component: Home
+        loadComponent: () => import('./ch3_Routing/pages/home/home').then(c => c.Home),
     },
     {
         path : 'ch3_Routing/pages/about',
-        component : About
+        // component : About
+        loadComponent: () => import('./ch3_Routing/pages/about/about').then(c => c.About),
     },
     {
         path : 'ch3_Routing/pages/contact',
-        component : Contact
+        // component : Contact
+        loadComponent: () => import('./ch3_Routing/pages/contact/contact').then(c => c.Contact),
     },
+    // EAGER LOADING
+    // {
+    //     path : 'ch3_Routing/pages/products',
+    //     component : Products
+    // }, 
+    
+    /* LAZY LOADING - Instead of loading this component when the application starts, we can load it when the user
+    navigates to this Products. */
     {
         path : 'ch3_Routing/pages/products',
-        component : Products
+        loadComponent: () => import ('./ch3_Routing/pages/products/products').then(component_var => component_var.Products),
     },
     {
         path : 'ch3_Routing/pages/product-details/:id',        // we can give anything like :id, :pr_id, :prod_id
@@ -50,29 +63,31 @@ export const routes: Routes = [
     {
         path : 'ch3_Routing/pages/dashboard',
         component : Dashboard,
-        children : [
-            {
-                path : '',
-                redirectTo : 'dashboard-home',
-                pathMatch : 'full'
-            },
-            {
-                path : 'dashboard-home',
-                component : DashboardHome
-            },
-            {
-                path : 'settings',
-                component : Settings
-            },
-            {
-                path : 'profile',
-                component : Profile
-            },
-            {
-                path : 'orders',
-                component : Orders
-            }
-        ]
+        // Commented due toi learning the children_component_lazy_Loading
+        // children : [
+        //     {
+        //         path : '',
+        //         redirectTo : 'dashboard-home',
+        //         pathMatch : 'full'
+        //     },
+        //     {
+        //         path : 'dashboard-home',
+        //         component : DashboardHome
+        //     },
+        //     {
+        //         path : 'settings',
+        //         component : Settings
+        //     },
+        //     {
+        //         path : 'profile',
+        //         component : Profile
+        //     },
+        //     {
+        //         path : 'orders',
+        //         component : Orders
+        //     }
+        // ]
+        loadChildren: () => import('./ch3_Routing/pages/dashboard/dashboard.routes').then (r => r.DASHBOARD_ROUTES)
     },
     {
         path : '**',
