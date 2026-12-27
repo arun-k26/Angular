@@ -4,15 +4,19 @@ import { DashboardHome } from "./dashboard-home/dashboard-home"
 import { Settings } from "./settings/settings"
 import { Profile } from "./profile/profile"
 import { Orders } from "./orders/orders"
+import { dashChildGuard } from "../../../guards/dash-child-guard"
+import { unsavedChangesGuard } from "../../../guards/unsaved-changes-guard"
 
 export const DASHBOARD_ROUTES : Routes = [
     {
             path : '',
             component : Dashboard,
+            canActivateChild : [dashChildGuard],
             children : [
                 {
                     path : '',
                     redirectTo : 'dashboard-home',
+                    
                     pathMatch : 'full'
                 },
                 {
@@ -25,7 +29,8 @@ export const DASHBOARD_ROUTES : Routes = [
                 },
                 {
                     path : 'profile',
-                    component : Profile
+                    component : Profile,
+                    canDeactivate : [unsavedChangesGuard]
                 },
                 {
                     path : 'orders',

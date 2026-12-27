@@ -6,4 +6,12 @@ import { Component } from '@angular/core';
   styleUrl: './profile.css',
   templateUrl: './profile.html',
 })
-export class Profile {}
+export class Profile {
+  hasUnsavedChanges = true;
+
+  updateProfile() {
+    console.log("Inside Profile Comoponent");
+  }
+}
+
+

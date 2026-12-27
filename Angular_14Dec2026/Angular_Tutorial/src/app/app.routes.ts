@@ -12,13 +12,15 @@ import { DashboardHome } from './ch3_Routing/pages/dashboard/dashboard-home/dash
 import { Settings } from './ch3_Routing/pages/dashboard/settings/settings';
 import { Profile } from './ch3_Routing/pages/dashboard/profile/profile';
 import { Orders } from './ch3_Routing/pages/dashboard/orders/orders';
+import { authGuard } from './guards/auth-guard';
+import { dashboardMatchGuard } from './guards/dashboard-match-guard';
 
 /* In this file without mentioning routes all are eager loading only. which means each component loads when the 
 application starts. */
 export const routes: Routes = [
     {
         path : '',
-        redirectTo : 'ch3_Routing/pages/login',
+        redirectTo : 'ch3_Routing/pages/about',
         pathMatch : 'full'
     },
     {
@@ -62,7 +64,9 @@ export const routes: Routes = [
     },    
     {
         path : 'ch3_Routing/pages/dashboard',
-        component : Dashboard,
+        // canActivate : [authGuard],
+        canMatch : [dashboardMatchGuard],
+        // component : Dashboard,
         // Commented due toi learning the children_component_lazy_Loading
         // children : [
         //     {
