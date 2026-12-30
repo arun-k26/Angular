@@ -14,14 +14,19 @@ import { Profile } from './ch3_Routing/pages/dashboard/profile/profile';
 import { Orders } from './ch3_Routing/pages/dashboard/orders/orders';
 import { authGuard } from './guards/auth-guard';
 import { dashboardMatchGuard } from './guards/dashboard-match-guard';
+import { Signal } from './ch3_Routing/pages/signal/signal';
 
 /* In this file without mentioning routes all are eager loading only. which means each component loads when the 
 application starts. */
 export const routes: Routes = [
     {
         path : '',
-        redirectTo : 'ch3_Routing/pages/about',
+        redirectTo : 'ch3_Routing/pages/signal',
         pathMatch : 'full'
+    },
+    {
+        path : 'ch3_Routing/pages/signal',
+        component : Signal
     },
     {
         path : 'ch3_Routing/pages/login',

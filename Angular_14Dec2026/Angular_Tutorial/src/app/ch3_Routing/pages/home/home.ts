@@ -12,6 +12,20 @@ export class Home {
 updateProfile() {
 throw new Error('Method not implemented.');
 }
+
+	// count : WritableSignal<number> = signal(0);
+
+	// count = signal(0);
+	// name = signal('abc');
+	// isLoggedIn = signal(true);
+
+	// items = signal<string[]>([]);
+
+	// user = signal({
+	// 	name : 'John',
+	// 	age : 40
+	// });
+	
     title = "Home Component";
 	price = 500;
 	quantity = 2;
